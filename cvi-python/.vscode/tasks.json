@@ -1,0 +1,16 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "npm: build -ws",
+      "type": "npm",
+      "script": "build --workspaces",
+      "problemMatcher": "$tsc",
+      "detail": "npm run build --workspaces",
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      }
+    }
+  ]
+}

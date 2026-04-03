@@ -1,0 +1,10 @@
+{
+  "ui": "ui-layout.json",
+  "entry": "main.py",
+  "instruments": [
+    {
+      "id": "dmm",
+      "resource": "SIMULATED"
+    }
+  ]
+}

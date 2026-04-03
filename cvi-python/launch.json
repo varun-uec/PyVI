@@ -1,0 +1,16 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Run CVI System",
+      "type": "extensionHost",
+      "request": "launch",
+      "runtimeExecutable": "${execPath}",
+      "args": [
+        "--extensionDevelopmentPath=${workspaceFolder}/extensions/cvi-python-core",
+        "--extensionDevelopmentPath=${workspaceFolder}/extensions/cvi-python-ui",
+        "--extensionDevelopmentPath=${workspaceFolder}/extensions/cvi-python-data"
+      ]
+    }
+  ]
+}

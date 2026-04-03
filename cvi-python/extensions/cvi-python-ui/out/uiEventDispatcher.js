@@ -1,0 +1,196 @@
+"use strict";
+/**
+ * UI Event Dispatcher
+ *
+ * Provides a standard interface for all UI controls to emit events
+ * Ensures consistent event structure across the application
+ *
+ * Flow:
+ * 1. Control calls dispatch(action, eventData)
+ * 2. Dispatcher creates uuid for requestId
+ * 3. Formats event as { type, requestId, payload }
+ * 4. Posts to extension via webview.postMessage()
+ * 5. Extension creates AppEvent and publishes to eventBus
+ */
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.BatchEventDispatcher = void 0;
+exports.dispatchUIEvent = dispatchUIEvent;
+exports.dispatchButtonClick = dispatchButtonClick;
+exports.dispatchValueChange = dispatchValueChange;
+exports.dispatchSelection = dispatchSelection;
+exports.createClickHandler = createClickHandler;
+exports.createChangeHandler = createChangeHandler;
+exports.subscribeToUIEvents = subscribeToUIEvents;
+exports.enableUIEventDebugLogging = enableUIEventDebugLogging;
+/**
+ * Generates a UUID v4
+ * Used for requestId to track event correlation
+ */
+function generateUUID() {
+    return "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, function (c) {
+        const r = (Math.random() * 16) | 0;
+        const v = c === "x" ? r : (r & 0x3) | 0x8;
+        return v.toString(16);
+    });
+}
+/**
+ * Dispatches a UI event to the extension
+ * All controls should use this function to emit events
+ *
+ * @param eventType - Type of event (ui:click, ui:input, ui:change)
+ * @param action - The action emitted by the control
+ * @param additionalPayload - Optional extra data (e.g., { value, selectedOption })
+ *
+ * @example
+ * // Button click
+ * dispatchUIEvent("ui:click", "read_voltage");
+ *
+ * @example
+ * // Toggle change
+ * dispatchUIEvent("ui:click", "power_enabled", { value: true });
+ *
+ * @example
+ * // Dropdown selection
+ * dispatchUIEvent("ui:click", "range_select", { value: "10V" });
+ */
+function dispatchUIEvent(eventType, action, additionalPayload) {
+    const uiEvent = {
+        type: eventType,
+        requestId: generateUUID(),
+        payload: {
+            action,
+            ...additionalPayload
+        }
+    };
+    // Post to extension through webview
+    try {
+        notifyLocalListeners(uiEvent);
+        window.acquireVsCodeApi?.().postMessage(uiEvent);
+    }
+    catch (error) {
+        console.error("Failed to dispatch UI event", { eventType, action, error });
+    }
+}
+/**
+ * Helper: Dispatch a click event from a button or clickable control
+ */
+function dispatchButtonClick(action) {
+    dispatchUIEvent("ui:click", action);
+}
+/**
+ * Helper: Dispatch a value change from a toggle or input
+ */
+function dispatchValueChange(action, value, eventType = "ui:click") {
+    dispatchUIEvent(eventType, action, { value });
+}
+/**
+ * Helper: Dispatch selection change from dropdown
+ */
+function dispatchSelection(action, value) {
+    dispatchUIEvent("ui:click", action, { value });
+}
+/**
+ * Event listener factory
+ * Used to attach event handlers to DOM elements
+ *
+ * @example
+ * const clickHandler = createClickHandler("read_voltage");
+ * button.addEventListener("click", clickHandler);
+ */
+function createClickHandler(action) {
+    return () => {
+        dispatchButtonClick(action);
+    };
+}
+/**
+ * Event listener factory for change events with value
+ *
+ * @example
+ * const changeHandler = createChangeHandler("power_toggle");
+ * toggle.addEventListener("change", changeHandler);
+ */
+function createChangeHandler(action) {
+    return (e) => {
+        const target = e.target;
+        if (!target)
+            return;
+        const value = target instanceof HTMLSelectElement ? target.value : target.checked;
+        dispatchValueChange(action, value, "ui:change");
+    };
+}
+/**
+ * Batch dispatcher for multiple events
+ * Useful for complex interactions that emit multiple events
+ *
+ * @example
+ * const batch = new BatchEventDispatcher();
+ * batch.add("read_voltage");
+ * batch.add("status_display", { value: "ready" });
+ * batch.dispatch(); // Sends all events
+ */
+class BatchEventDispatcher {
+    constructor() {
+        this.events = [];
+    }
+    add(action, additionalPayload, eventType = "ui:click") {
+        this.events.push({ eventType, action, payload: additionalPayload });
+        return this;
+    }
+    dispatch() {
+        for (const event of this.events) {
+            dispatchUIEvent(event.eventType, event.action, event.payload);
+        }
+        this.events = [];
+    }
+    clear() {
+        this.events = [];
+    }
+    get length() {
+        return this.events.length;
+    }
+}
+exports.BatchEventDispatcher = BatchEventDispatcher;
+/**
+ * Event subscription helper
+ * Allows listening to events before they're dispatched
+ * Useful for testing and debugging
+ */
+const localListeners = new Set();
+function subscribeToUIEvents(listener) {
+    localListeners.add(listener);
+    return () => {
+        localListeners.delete(listener);
+    };
+}
+/**
+ * Internal: Notify local listeners (for debugging/testing)
+ */
+function notifyLocalListeners(event) {
+    for (const listener of localListeners) {
+        try {
+            listener(event);
+        }
+        catch (error) {
+            console.error("Error in UI event listener", error);
+        }
+    }
+}
+/**
+ * Debug mode: Log all dispatched events to console
+ */
+function enableUIEventDebugLogging() {
+    subscribeToUIEvents((event) => {
+        console.debug("[UIEvent]", event);
+    });
+}
+exports.default = {
+    dispatchUIEvent,
+    dispatchButtonClick,
+    dispatchValueChange,
+    dispatchSelection,
+    createClickHandler,
+    createChangeHandler,
+    BatchEventDispatcher,
+    subscribeToUIEvents,
+    enableUIEventDebugLogging
+};

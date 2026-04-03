@@ -1,0 +1,33 @@
+{
+  "name": "cvi-python-ui",
+  "displayName": "CVI Python UI",
+  "version": "0.1.0",
+  "publisher": "varun",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "main": "./out/extension.js",
+  "browser": "./out/extension.js",
+  "activationEvents": [
+    "onStartupFinished",
+    "onCommand:cvi.startSession",
+    "onView:cvi-ui"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "cvi.startSession",
+        "title": "Start CVI Session"
+      }
+    ]
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@cvi-python/shared": "0.1.0"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.80.0"
+  }
+}

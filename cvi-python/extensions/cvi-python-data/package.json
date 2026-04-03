@@ -1,0 +1,36 @@
+{
+  "name": "@cvi-python/data",
+  "displayName": "CVI Python Data",
+  "version": "0.1.0",
+  "private": true,
+  "publisher": "varun",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "main": "./out/extension.js",
+  "browser": "./out/extension.js",
+  "activationEvents": [
+    "onStartupFinished",
+    "onCommand:cvi.startSession",
+    "onView:cvi-ui"
+  ],
+  "types": "./out/extension.d.ts",
+  "files": [
+    "out"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "cvi.startSession",
+        "title": "Start CVI Session"
+      }
+    ]
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "clean": "rm -rf out"
+  },
+  "dependencies": {
+    "@cvi-python/shared": "0.1.0"
+  }
+}

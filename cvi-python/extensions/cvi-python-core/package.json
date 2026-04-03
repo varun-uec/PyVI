@@ -1,0 +1,50 @@
+{
+  "name": "cvi-python-core",
+  "displayName": "CVI Python Core",
+  "version": "0.1.0",
+  "private": true,
+  "publisher": "varun",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "main": "./out/extension.js",
+  "browser": "./out/extension.js",
+  "activationEvents": [
+    "onStartupFinished",
+    "onCommand:cvi.startSession",
+    "onCommand:cvi.createDefaultWorkspace",
+    "onCommand:cvi.openScriptEditor",
+    "onView:cvi-ui"
+  ],
+  "types": "./out/extension.d.ts",
+  "files": [
+    "out"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "cvi.startSession",
+        "title": "Start CVI Session"
+      },
+      {
+        "command": "cvi.openEventTimeline",
+        "title": "Open CVI Event Timeline"
+      },
+      {
+        "command": "cvi.openScriptEditor",
+        "title": "Open CVI Script Editor"
+      },
+      {
+        "command": "cvi.createDefaultWorkspace",
+        "title": "Create CVI Workspace"
+      }
+    ]
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "clean": "rm -rf out"
+  },
+  "dependencies": {
+    "@cvi-python/shared": "0.1.0"
+  }
+}

@@ -1,0 +1,130 @@
+{
+  "id": "custom-instrument-ui",
+  "title": "Custom Instrument Dashboard",
+  "controls": [
+    {
+      "id": "read_voltage",
+      "type": "button",
+      "label": "Read Voltage",
+      "layout": {
+        "x": 10,
+        "y": 10,
+        "width": 150,
+        "height": 40
+      },
+      "props": {
+        "variant": "primary",
+        "icon": "zap"
+      }
+    },
+    {
+      "id": "start_stream",
+      "type": "button",
+      "label": "Start Continuous Read",
+      "layout": {
+        "x": 170,
+        "y": 10,
+        "width": 150,
+        "height": 40
+      },
+      "props": {
+        "variant": "success",
+        "icon": "play"
+      }
+    },
+    {
+      "id": "voltage_display",
+      "type": "display",
+      "label": "Measured Voltage",
+      "binding": "dmm.voltage",
+      "layout": {
+        "x": 10,
+        "y": 60,
+        "width": 150,
+        "height": 60
+      },
+      "props": {
+        "unit": "V",
+        "precision": 3,
+        "placeholder": "-- V"
+      }
+    },
+    {
+      "id": "current_display",
+      "type": "display",
+      "label": "Current",
+      "binding": "current",
+      "layout": {
+        "x": 170,
+        "y": 60,
+        "width": 150,
+        "height": 60
+      },
+      "props": {
+        "unit": "A",
+        "precision": 2,
+        "placeholder": "-- A"
+      }
+    },
+    {
+      "id": "status_indicator",
+      "type": "display",
+      "label": "Instrument Status",
+      "binding": "status",
+      "layout": {
+        "x": 330,
+        "y": 60,
+        "width": 150,
+        "height": 60
+      },
+      "props": {
+        "placeholder": "idle"
+      }
+    },
+    {
+      "id": "power_enabled",
+      "type": "toggle",
+      "label": "Power Output",
+      "binding": "power_enabled",
+      "layout": {
+        "x": 10,
+        "y": 130,
+        "width": 150,
+        "height": 50
+      },
+      "props": {
+        "offLabel": "Off",
+        "onLabel": "On"
+      }
+    },
+    {
+      "id": "measurement_range",
+      "type": "dropdown",
+      "label": "Voltage Range",
+      "binding": "measurement_range",
+      "layout": {
+        "x": 170,
+        "y": 130,
+        "width": 310,
+        "height": 50
+      },
+      "props": {
+        "options": [
+          {
+            "value": "10V",
+            "label": "10V Range (±10mV)"
+          },
+          {
+            "value": "100V",
+            "label": "100V Range (±100mV)"
+          },
+          {
+            "value": "1000V",
+            "label": "1000V Range (±1V)"
+          }
+        ],
+        "placeholder": "Select measurement range..."
+      }
+    }
+  ]
+}

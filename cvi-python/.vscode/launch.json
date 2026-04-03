@@ -1,0 +1,21 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Run All Extensions",
+      "type": "extensionHost",
+      "request": "launch",
+      "args": [
+        "--extensionDevelopmentPath=${workspaceFolder}/extensions/cvi-python-core",
+        "--extensionDevelopmentPath=${workspaceFolder}/extensions/cvi-python-ui",
+        "--extensionDevelopmentPath=${workspaceFolder}/extensions/cvi-python-data"
+      ],
+      "outFiles": [
+        "${workspaceFolder}/extensions/cvi-python-core/dist/**/*.js",
+        "${workspaceFolder}/extensions/cvi-python-ui/dist/**/*.js",
+        "${workspaceFolder}/extensions/cvi-python-data/dist/**/*.js"
+      ],
+      "preLaunchTask": "npm: watch"
+    }
+  ]
+}
